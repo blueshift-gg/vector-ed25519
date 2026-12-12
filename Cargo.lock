@@ -476,13 +476,14 @@ dependencies = [
 
 [[package]]
 name = "brine-ed25519"
-version = "0.7.0"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "536f8bb9c3ff933cec479bc6e2e109326aa0740a1bb24ac6064d142f85ae6195"
+checksum = "51133c0a7ec8c43b58aa2c6598e93813e121cdd83636f3df1be9bcb9fda5e8f4"
 dependencies = [
  "curve25519-dalek",
  "sha2 0.10.9",
  "solana-address 2.9.0",
+ "solana-define-syscall 5.2.0",
  "solana-program-error",
 ]
 
@@ -2994,8 +2995,8 @@ dependencies = [
 
 [[package]]
 name = "solana-vector-sdk"
-version = "2.0.0"
-source = "git+https://github.com/blueshift-gg/vector?rev=6a84e04eeb6f4618f5581b26e1d48c6e7a9a0067#6a84e04eeb6f4618f5581b26e1d48c6e7a9a0067"
+version = "0.2.0-rc.1"
+source = "git+https://github.com/blueshift-gg/vector?rev=1b800188d7c142f1cef04e3b3be0f07ece2bf26a#1b800188d7c142f1cef04e3b3be0f07ece2bf26a"
 dependencies = [
  "pinocchio",
  "sha2 0.10.9",
@@ -3007,8 +3008,8 @@ dependencies = [
 
 [[package]]
 name = "solana-vector-testing"
-version = "2.0.0"
-source = "git+https://github.com/blueshift-gg/vector?rev=6a84e04eeb6f4618f5581b26e1d48c6e7a9a0067#6a84e04eeb6f4618f5581b26e1d48c6e7a9a0067"
+version = "0.2.0-rc.1"
+source = "git+https://github.com/blueshift-gg/vector?rev=1b800188d7c142f1cef04e3b3be0f07ece2bf26a#1b800188d7c142f1cef04e3b3be0f07ece2bf26a"
 dependencies = [
  "mollusk-svm",
  "mollusk-svm-programs-token",
@@ -3016,6 +3017,7 @@ dependencies = [
  "solana-account",
  "solana-address 2.9.0",
  "solana-instruction 3.5.1",
+ "solana-program-error",
  "solana-program-option",
  "solana-program-pack",
  "solana-vector-sdk",
@@ -3024,8 +3026,8 @@ dependencies = [
 
 [[package]]
 name = "solana-vector-verifier"
-version = "2.0.0"
-source = "git+https://github.com/blueshift-gg/vector?rev=6a84e04eeb6f4618f5581b26e1d48c6e7a9a0067#6a84e04eeb6f4618f5581b26e1d48c6e7a9a0067"
+version = "0.2.0-rc.1"
+source = "git+https://github.com/blueshift-gg/vector?rev=1b800188d7c142f1cef04e3b3be0f07ece2bf26a#1b800188d7c142f1cef04e3b3be0f07ece2bf26a"
 dependencies = [
  "pinocchio",
 ]

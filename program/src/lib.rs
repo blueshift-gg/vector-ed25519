@@ -4,12 +4,11 @@
 //! `(R, s)`, over `"vector:" || message`. `Initialize` stores the key as
 //! given. One that is not a point of large order in its one canonical
 //! encoding never verifies: `brine-ed25519` refuses the eight points of
-//! small order, and the runtime refuses what does not decompress.
+//! small order and any other encoding, and the runtime what is not a point.
 #![no_std]
 
-use brine_ed25519::hasher::FastSha512;
 use pinocchio::{error::ProgramError, AccountView, Address, ProgramResult};
-use solana_vector_verifier::{signed, Entry, SIGNED_LEN};
+use solana_vector_verifier::{signed, Entry};
 
 pinocchio::program_entrypoint!(process_instruction);
 // Nothing allocates: every buffer is on the stack. An allocation panics.
@@ -17,7 +16,7 @@ pinocchio::no_allocator!();
 pinocchio::nostd_panic_handler!();
 
 pub use solana_vector_ed25519_sdk::ID;
-use solana_vector_ed25519_sdk::{IDENTITY_LEN, SIGNATURE_LEN};
+use solana_vector_ed25519_sdk::IDENTITY_LEN;
 
 /// `Verify`, the program's one instruction: see [`solana_vector_verifier::verify`].
 pub fn process_instruction(
@@ -41,17 +40,6 @@ pub fn verify(identity: &[u8], entry: &Entry) -> ProgramResult {
         .signature
         .try_into()
         .map_err(|_| ProgramError::InvalidInstructionData)?;
-    signed_by(&Address::from(*key), signature, &signed(entry.message))
+    brine_ed25519::verify_strict(&Address::from(*key), signature, &[&signed(entry.message)])
         .map_err(|_| ProgramError::MissingRequiredSignature)
-}
-
-// Out of line: inlined into its caller, it makes a function longer than an
-// SBF branch can cross.
-#[inline(never)]
-fn signed_by(
-    key: &Address,
-    signature: &[u8; SIGNATURE_LEN],
-    signed: &[u8; SIGNED_LEN],
-) -> ProgramResult {
-    brine_ed25519::verify::<FastSha512>(key, signature, &[signed])
 }

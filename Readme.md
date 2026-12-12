@@ -11,7 +11,7 @@ A [Vector](https://github.com/blueshift-gg/vector) account controlled by an Ed25
 | Identity | the 32-byte public key |
 | Signature | 64 bytes, `(R, s)` |
 | The key signs | `"vector:" \|\| message` |
-| Compute units | 13.6K, with the `Advance` |
+| Compute units | 4.8K, with the `Advance` |
 
 ## Use it
 
@@ -46,7 +46,7 @@ The SDK hands your function exactly the bytes the key signs, and never sees the 
 
 ## What it refuses
 
-The account stores the key as given, and `Verify` refuses a bad one every time: the eight points of small order ([`brine-ed25519`](https://github.com/zfedoran/brine-ed25519) checks), and bytes that are not a point (the runtime does). Such an account belongs to no one.
+The account stores the key as given, and `Verify` refuses a bad one every time: the eight points of small order and second encodings of a point ([`brine-ed25519`](https://github.com/zfedoran/brine-ed25519) checks), and bytes that are not a point (the runtime does). Such an account belongs to no one.
 
 It refuses a next key: an Ed25519 account keeps its key.
 
@@ -59,7 +59,7 @@ idl.json    the IDL, read from the SDK by Codama
 ```
 
 ```sh
-cargo build-sbf --arch v0 --manifest-path program/Cargo.toml
+cargo build-sbf --arch v3 --manifest-path program/Cargo.toml
 cargo test --workspace
 ```
 

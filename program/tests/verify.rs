@@ -157,6 +157,11 @@ fn withdraw_via_advance() {
     with_key(|key| key.withdraw_via_advance());
 }
 
+#[test]
+fn refusals() {
+    with_key(|key| key.refusals());
+}
+
 /// A fee payer that is also an account of a signed instruction is a writable
 /// signer there in the instructions sysvar, so the signature has to be made
 /// for that fee payer.
@@ -314,6 +319,16 @@ fn a_key_that_is_not_a_point_never_verifies() {
     let signature = signing_key().sign(&signed(&message)).to_bytes();
     refused(&key, &signature, ProgramError::MissingRequiredSignature);
     refused(&key, &[0; 64], ProgramError::MissingRequiredSignature);
+}
+
+/// Another key's signature of the account's message does not pass for it.
+#[test]
+fn a_signature_of_another_key_is_refused() {
+    let pubkey = ed25519_pubkey(&signing_key());
+    let message = unsigned(&ED25519, &pubkey, &[], NONCE, &[]).message;
+    let other = SigningKey::from_bytes(&[7; 32]);
+    let signature = other.sign(&signed(&message)).to_bytes();
+    refused(&pubkey, &signature, ProgramError::MissingRequiredSignature);
 }
 
 /// An Ed25519 key never changes. A `Verify` that carries a next key, validly

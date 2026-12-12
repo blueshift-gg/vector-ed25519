@@ -10,7 +10,7 @@ description = "Ed25519 verifier for Vector accounts"
 crate-type = ["cdylib", "lib"]
 
 [dependencies]
-brine-ed25519 = { version = "0.7.0", features = ["fast-sha512"] }
+brine-ed25519 = "1.0.0"
 pinocchio = { workspace = true }
 solana-vector-ed25519-sdk = { workspace = true }
 solana-vector-verifier = { workspace = true }
