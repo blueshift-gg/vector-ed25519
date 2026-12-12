@@ -3,11 +3,11 @@
 A [Vector](https://github.com/blueshift-gg/vector) account controlled by an Ed25519 key: any Solana keypair, without it ever paying a fee or signing a Solana transaction.
 
 > [!WARNING]
-> In audit, and not deployed. The program ID is a placeholder.
+> In audit, and not deployed.
 
 | | |
 |---|---|
-| Program ID | `7x4nUXXKCHCfg6zCM2eHXcBYFVs7kJWkWqVX5EAR3sNf` |
+| Program ID | `ed25519X8gRBz9c7nyELiDri7uNGYUdAVjQTAC1VijG` |
 | Identity | the 32-byte public key |
 | Signature | 64 bytes, `(R, s)` |
 | The key signs | `"vector:" \|\| message` |

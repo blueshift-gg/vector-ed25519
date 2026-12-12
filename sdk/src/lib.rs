@@ -6,8 +6,7 @@
 
 use solana_address::declare_id;
 
-// A placeholder until the program has its deployment key.
-declare_id!("7x4nUXXKCHCfg6zCM2eHXcBYFVs7kJWkWqVX5EAR3sNf");
+declare_id!("ed25519X8gRBz9c7nyELiDri7uNGYUdAVjQTAC1VijG");
 
 /// Length of the identity: the public key.
 pub const IDENTITY_LEN: usize = 32;
