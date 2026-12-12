@@ -10,16 +10,15 @@ use solana_account::Account;
 use solana_address::Address;
 use solana_instruction::Instruction;
 use solana_program_error::ProgramError;
-use solana_vector_ed25519_sdk::{ID as ED25519, IDENTITY_LEN};
+use solana_vector_ed25519_sdk::{signer, ID as ED25519};
 use solana_vector_sdk::{
-    advance_message, create_advance_instructions, create_close_subinstruction,
-    create_initialize_instruction, create_passthrough_instruction, create_withdraw_subinstruction,
-    find_vector_pda, sign_advance_instructions, signed, AdvanceSigner, PassthroughSigner,
-    ID as PROGRAM_ID,
+    advance_message, create_advance_instructions, create_close_instruction,
+    create_initialize_instruction, create_passthrough_instruction, create_withdraw_instruction,
+    find_vector_pda, signed, AdvanceSigner, PassthroughSigner, ID as PROGRAM_ID,
 };
 use solana_vector_testing::{
     account_len, build_vector_account, expected_advanced_data, load_vector, process_transaction,
-    refs, Key, NONCE,
+    refs, sign_advance_instructions, Key, NONCE,
 };
 
 /// Vector and this verifier, as built.
@@ -72,10 +71,9 @@ fn with_key(run: impl FnOnce(Key)) {
     let key = signing_key();
     run(Key {
         name: "ed25519",
-        verifier: &ED25519,
-        identity: &ed25519_pubkey(&key),
-        identity_len: IDENTITY_LEN,
-        sign: &|message| sign_message_ed25519(&key, message).to_vec(),
+        signer: signer(&ed25519_pubkey(&key), |bytes| {
+            Ok(key.sign(bytes).to_bytes())
+        }),
         mollusk,
     });
 }
@@ -112,7 +110,8 @@ fn revocation_orphans_presigned_advance() {
 
     // Pre-sign a normal advance at the outstanding nonce: a withdraw via
     // passthrough — the shape a custodian would hold in reserve.
-    let withdraw_sub = create_withdraw_subinstruction(&ED25519, &pubkey, &eoa, 3_000_000);
+    let withdraw_sub =
+        create_withdraw_instruction(&find_vector_pda(&ED25519, &pubkey).0, &eoa, 3_000_000);
     let passthrough_ix = create_passthrough_instruction(
         &[PassthroughSigner::vector(&ED25519, &pubkey)],
         &[withdraw_sub],
@@ -207,7 +206,8 @@ fn withdraw_to_the_fee_payer() {
         ),
     ];
 
-    let withdraw = create_withdraw_subinstruction(&ED25519, &pubkey, &payer, 3_000_000);
+    let withdraw =
+        create_withdraw_instruction(&find_vector_pda(&ED25519, &pubkey).0, &payer, 3_000_000);
     let passthrough = create_passthrough_instruction(
         &[PassthroughSigner::vector(&ED25519, &pubkey)],
         &[withdraw],
@@ -447,7 +447,10 @@ fn a_reopened_account_takes_no_advance_signed_before_it_closed() {
     // Two advances signed at one nonce: one closes the account, one is kept.
     let close = create_passthrough_instruction(
         &[PassthroughSigner::vector(&ED25519, &pubkey)],
-        &[create_close_subinstruction(&ED25519, &pubkey, &receiver)],
+        &[create_close_instruction(
+            &find_vector_pda(&ED25519, &pubkey).0,
+            &receiver,
+        )],
     );
     let mut closing =
         sign_ed25519_advance(&key, &NONCE, &[], std::slice::from_ref(&close), None, None);

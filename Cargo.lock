@@ -2998,12 +2998,13 @@ name = "solana-vector-ed25519-sdk"
 version = "0.1.0"
 dependencies = [
  "solana-address 2.9.0",
+ "solana-vector-sdk",
 ]
 
 [[package]]
 name = "solana-vector-sdk"
 version = "2.0.0"
-source = "git+https://github.com/blueshift-gg/vector?rev=f3f50748dda5367b86d2a33853e6a0b78cd0fba9#f3f50748dda5367b86d2a33853e6a0b78cd0fba9"
+source = "git+https://github.com/blueshift-gg/vector?rev=f828997570ab2d851593cd088e9cb3dfee6f012b#f828997570ab2d851593cd088e9cb3dfee6f012b"
 dependencies = [
  "pinocchio",
  "sha2 0.10.9",
@@ -3016,11 +3017,10 @@ dependencies = [
 [[package]]
 name = "solana-vector-testing"
 version = "2.0.0"
-source = "git+https://github.com/blueshift-gg/vector?rev=f3f50748dda5367b86d2a33853e6a0b78cd0fba9#f3f50748dda5367b86d2a33853e6a0b78cd0fba9"
+source = "git+https://github.com/blueshift-gg/vector?rev=f828997570ab2d851593cd088e9cb3dfee6f012b#f828997570ab2d851593cd088e9cb3dfee6f012b"
 dependencies = [
  "mollusk-svm",
  "mollusk-svm-programs-token",
- "sha2 0.10.9",
  "solana-account",
  "solana-address 2.9.0",
  "solana-instruction 3.5.1",
@@ -3033,7 +3033,7 @@ dependencies = [
 [[package]]
 name = "solana-vector-verifier"
 version = "2.0.0"
-source = "git+https://github.com/blueshift-gg/vector?rev=f3f50748dda5367b86d2a33853e6a0b78cd0fba9#f3f50748dda5367b86d2a33853e6a0b78cd0fba9"
+source = "git+https://github.com/blueshift-gg/vector?rev=f828997570ab2d851593cd088e9cb3dfee6f012b#f828997570ab2d851593cd088e9cb3dfee6f012b"
 dependencies = [
  "pinocchio",
  "solana-nostd-sha256",

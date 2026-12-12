@@ -11,11 +11,22 @@ repository = "https://github.com/blueshift-gg/vector-ed25519"
 [workspace.dependencies]
 pinocchio = { version = "0.11.0", default-features = false }
 solana-address = "2.6.0"
-solana-vector-ed25519-sdk = { path = "sdk" }
+solana-vector-ed25519-sdk = { path = "sdk", default-features = false }
 # Until Vector's crates are on crates.io.
-solana-vector-sdk = { git = "https://github.com/blueshift-gg/vector", rev = "f3f50748dda5367b86d2a33853e6a0b78cd0fba9" }
-solana-vector-testing = { git = "https://github.com/blueshift-gg/vector", rev = "f3f50748dda5367b86d2a33853e6a0b78cd0fba9" }
-solana-vector-verifier = { git = "https://github.com/blueshift-gg/vector", rev = "f3f50748dda5367b86d2a33853e6a0b78cd0fba9" }
+solana-vector-sdk = { git = "https://github.com/blueshift-gg/vector", rev = "f828997570ab2d851593cd088e9cb3dfee6f012b" }
+solana-vector-testing = { git = "https://github.com/blueshift-gg/vector", rev = "f828997570ab2d851593cd088e9cb3dfee6f012b" }
+solana-vector-verifier = { git = "https://github.com/blueshift-gg/vector", rev = "f828997570ab2d851593cd088e9cb3dfee6f012b" }
+
+# The Agave version of every build: the newest that the released solana-verify
+# has an image of, so that anyone can repeat the verifiable one.
+[workspace.metadata.cli]
+solana = "4.3.0"
+
+# What the badges say: "none", "in progress", or once done,
+# { commit = "<what was reviewed>", report = "<link>" }.
+[workspace.metadata.reviews]
+audit = "in progress"
+formal-verification = "none"
 
 [profile.release]
 overflow-checks = true
@@ -27,5 +38,6 @@ codegen-units = 1
 overflow-checks = false
 
 [workspace.lints.rust]
-# Code for the on-chain build is behind `target_os = "solana"`.
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
+# Code for the on-chain build is behind `target_os = "solana"`. No crate has
+# an `idl` feature: Codama reads what is behind it from the source, to write `idl.json`.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))', 'cfg(feature, values("idl"))'] }
