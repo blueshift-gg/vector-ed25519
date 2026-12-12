@@ -1,0 +1,29 @@
+[package]
+name = "vector-ed25519"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Ed25519 verifier for Vector accounts"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+brine-ed25519 = { version = "0.7.0", features = ["fast-sha512"] }
+pinocchio = { workspace = true }
+solana-vector-ed25519-sdk = { workspace = true }
+solana-vector-verifier = { workspace = true }
+
+[dev-dependencies]
+ed25519-dalek = "=2.1.1"
+mollusk-svm = "0.16.0"
+solana-account = "4.3.1"
+solana-address = { workspace = true }
+solana-instruction = "3.4.0"
+solana-program-error = "3.0"
+solana-vector-sdk = { workspace = true }
+solana-vector-testing = { workspace = true }
+
+[lints]
+workspace = true

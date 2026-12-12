@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = ["program", "sdk"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/blueshift-gg/vector-ed25519"
+
+[workspace.dependencies]
+pinocchio = { version = "0.11.0", default-features = false }
+solana-address = "2.6.0"
+solana-vector-ed25519-sdk = { path = "sdk" }
+# Until Vector's crates are on crates.io.
+solana-vector-sdk = { git = "https://github.com/blueshift-gg/vector", rev = "f3f50748dda5367b86d2a33853e6a0b78cd0fba9" }
+solana-vector-testing = { git = "https://github.com/blueshift-gg/vector", rev = "f3f50748dda5367b86d2a33853e6a0b78cd0fba9" }
+solana-vector-verifier = { git = "https://github.com/blueshift-gg/vector", rev = "f3f50748dda5367b86d2a33853e6a0b78cd0fba9" }
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+# Checked upstream, and the checks cost compute units.
+[profile.release.package.brine-ed25519]
+overflow-checks = false
+
+[workspace.lints.rust]
+# Code for the on-chain build is behind `target_os = "solana"`.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

@@ -1,0 +1,10 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  verifier:
+    uses: blueshift-gg/vector/.github/workflows/verifier.yml@master
