@@ -1,4 +1,4 @@
-//! The Ed25519 verifier for Vector accounts: its address and its lengths.
+//! The SDK of the Ed25519 verifier for Vector accounts.
 //!
 //! The identity is the 32-byte public key. A signature is the 64-byte
 //! `(R, s)`, over `"vector:" || message`.

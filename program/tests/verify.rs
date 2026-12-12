@@ -18,7 +18,7 @@ use solana_vector_sdk::{
 };
 use solana_vector_testing::{
     account_len, build_vector_account, expected_advanced_data, load_vector, process_transaction,
-    refs, sign_advance_instructions, Key, NONCE,
+    sign_advance_instructions, Key, NONCE,
 };
 
 /// Vector and this verifier, as built.
@@ -127,7 +127,7 @@ fn revocation_orphans_presigned_advance() {
 
     // Kill-switch: an inert advance signed at the same nonce, broadcast as
     // a transaction of its `Verify` and the advance, and nothing else.
-    let revocation_ixs = sign_ed25519_advance(&key, &NONCE, &[], &[], None, None);
+    let revocation = sign_ed25519_advance(&key, &NONCE, &[], &[], None, None);
     let next_nonce = advance_message(
         &[(AdvanceSigner::new(&ED25519, &pubkey), NONCE)],
         &[],
@@ -137,7 +137,6 @@ fn revocation_orphans_presigned_advance() {
     );
     let expected_vector_data = expected_advanced_data(next_nonce, &ED25519, &pubkey, &pubkey);
 
-    let revocation: Vec<_> = revocation_ixs.iter().collect();
     let result = process_transaction(
         &mollusk,
         &revocation,
@@ -159,10 +158,7 @@ fn revocation_orphans_presigned_advance() {
     // is orphaned: its message recomputes against the bumped nonce.
     process_transaction(
         &mollusk,
-        &presigned_ixs
-            .iter()
-            .chain([&passthrough_ix])
-            .collect::<Vec<_>>(),
+        presigned_ixs.iter().chain([&passthrough_ix]),
         &[(vector, revoked_vector.clone()), (eoa, eoa_account)],
         &[Check::err(ProgramError::MissingRequiredSignature)],
     );
@@ -291,12 +287,7 @@ fn refused(stored: &[u8; 32], signature: &[u8; 64], error: ProgramError) {
         &[(AdvanceSigner::new(&ED25519, stored), signature)],
         None,
     );
-    process_transaction(
-        &mollusk,
-        &ixs.iter().collect::<Vec<_>>(),
-        &[(vector, account)],
-        &[Check::err(error)],
-    );
+    process_transaction(&mollusk, &ixs, &[(vector, account)], &[Check::err(error)]);
 }
 
 /// `Initialize` stores a key as given, so the verifier is what refuses a
@@ -411,7 +402,7 @@ fn a_next_key_is_refused() {
     );
     process_transaction(
         &mollusk,
-        &ixs.iter().collect::<Vec<_>>(),
+        &ixs,
         &[(vector, account)],
         &[Check::err(ProgramError::InvalidInstructionData)],
     );
@@ -457,7 +448,7 @@ fn a_reopened_account_takes_no_advance_signed_before_it_closed() {
     closing.push(close);
     let kept = sign_ed25519_advance(&key, &NONCE, &[], &[], None, None);
 
-    let closed = process_transaction(&mollusk, &refs(&closing), &accounts, &[Check::success()]);
+    let closed = process_transaction(&mollusk, &closing, &accounts, &[Check::success()]);
     let reopened = mollusk.process_and_validate_instruction(
         &create_initialize_instruction(&payer, &ED25519, &pubkey),
         &closed.resulting_accounts,
@@ -471,10 +462,10 @@ fn a_reopened_account_takes_no_advance_signed_before_it_closed() {
     let nonce: [u8; 32] = account.data[..32].try_into().unwrap();
     assert_ne!(nonce, NONCE);
 
-    let replayed = process_transaction(&mollusk, &refs(&kept), &reopened.resulting_accounts, &[]);
+    let replayed = process_transaction(&mollusk, &kept, &reopened.resulting_accounts, &[]);
     assert!(replayed.program_result.is_err());
     let fresh = sign_ed25519_advance(&key, &nonce, &[], &[], None, None);
-    let advanced = process_transaction(&mollusk, &refs(&fresh), &reopened.resulting_accounts, &[]);
+    let advanced = process_transaction(&mollusk, &fresh, &reopened.resulting_accounts, &[]);
     assert!(advanced.program_result.is_ok());
 }
 
@@ -566,12 +557,7 @@ fn verify_refuses_small_order_non_canonical_and_off_curve_keys() {
             &[(AdvanceSigner::new(&ED25519, &key), &signature)],
             None,
         );
-        let result = process_transaction(
-            &mollusk,
-            &transaction.iter().collect::<Vec<_>>(),
-            &accounts,
-            &[],
-        );
+        let result = process_transaction(&mollusk, &transaction, &accounts, &[]);
         assert_eq!(
             result.program_result,
             TransactionProgramResult::Failure(0, ProgramError::MissingRequiredSignature),
