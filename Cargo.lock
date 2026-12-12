@@ -2398,15 +2398,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-nostd-sha256"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0f145a2b61326edf4670de39ae8189dd1e9593a9fcfc9494f97805ee07cc7455"
-dependencies = [
- "sha2 0.10.9",
-]
-
-[[package]]
 name = "solana-packet"
 version = "4.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3004,7 +2995,7 @@ dependencies = [
 [[package]]
 name = "solana-vector-sdk"
 version = "2.0.0"
-source = "git+https://github.com/blueshift-gg/vector?rev=42b06575d580b43fe75c7d0f5e03c7b9b4c6a6e5#42b06575d580b43fe75c7d0f5e03c7b9b4c6a6e5"
+source = "git+https://github.com/blueshift-gg/vector?rev=6a84e04eeb6f4618f5581b26e1d48c6e7a9a0067#6a84e04eeb6f4618f5581b26e1d48c6e7a9a0067"
 dependencies = [
  "pinocchio",
  "sha2 0.10.9",
@@ -3017,7 +3008,7 @@ dependencies = [
 [[package]]
 name = "solana-vector-testing"
 version = "2.0.0"
-source = "git+https://github.com/blueshift-gg/vector?rev=42b06575d580b43fe75c7d0f5e03c7b9b4c6a6e5#42b06575d580b43fe75c7d0f5e03c7b9b4c6a6e5"
+source = "git+https://github.com/blueshift-gg/vector?rev=6a84e04eeb6f4618f5581b26e1d48c6e7a9a0067#6a84e04eeb6f4618f5581b26e1d48c6e7a9a0067"
 dependencies = [
  "mollusk-svm",
  "mollusk-svm-programs-token",
@@ -3034,10 +3025,9 @@ dependencies = [
 [[package]]
 name = "solana-vector-verifier"
 version = "2.0.0"
-source = "git+https://github.com/blueshift-gg/vector?rev=42b06575d580b43fe75c7d0f5e03c7b9b4c6a6e5#42b06575d580b43fe75c7d0f5e03c7b9b4c6a6e5"
+source = "git+https://github.com/blueshift-gg/vector?rev=6a84e04eeb6f4618f5581b26e1d48c6e7a9a0067#6a84e04eeb6f4618f5581b26e1d48c6e7a9a0067"
 dependencies = [
  "pinocchio",
- "solana-nostd-sha256",
 ]
 
 [[package]]
