@@ -11,7 +11,7 @@ use solana_address::Address;
 use solana_instruction::Instruction;
 use solana_program_error::ProgramError;
 use vector_ed25519::{signer, ID as ED25519};
-use vector_sdk::{
+use vector_signer::{
     create_close_instruction, create_withdraw_instruction, execute, find_vector_pda, signed,
     Options, VectorSigner, ID as PROGRAM_ID,
 };
