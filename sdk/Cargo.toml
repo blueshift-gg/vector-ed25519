@@ -1,5 +1,5 @@
 [package]
-name = "solana-vector-ed25519-sdk"
+name = "vector-ed25519"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

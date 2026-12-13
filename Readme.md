@@ -18,7 +18,7 @@ A [Vector](https://github.com/blueshift-gg/vector) account controlled by an Ed25
 ```rust
 use solana_vector_sdk::{execute, Options};
 
-let mut signer = solana_vector_ed25519_sdk::signer(&public_key, |bytes| Ok(key.sign(bytes).to_bytes()));
+let mut signer = vector_ed25519::signer(&public_key, |bytes| Ok(key.sign(bytes).to_bytes()));
 let executed = execute(
     &mut [signer.at(nonce)],
     &fee_payer,
@@ -54,7 +54,7 @@ It refuses a next key: an Ed25519 account keeps its key.
 
 ```text
 program/    the verifier: one `verify` function on solana-vector-verifier
-sdk/        solana-vector-ed25519-sdk: its address, lengths and signer. The program takes its ID from here
+sdk/        vector-ed25519: its address, lengths and signer. The program takes its ID from here
 idl.json    the IDL, read from the SDK by Codama
 ```
 

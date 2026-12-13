@@ -10,7 +10,6 @@ use solana_account::Account;
 use solana_address::Address;
 use solana_instruction::Instruction;
 use solana_program_error::ProgramError;
-use solana_vector_ed25519_sdk::{signer, ID as ED25519};
 use solana_vector_sdk::{
     create_close_instruction, create_withdraw_instruction, execute, find_vector_pda, signed,
     Options, VectorSigner, ID as PROGRAM_ID,
@@ -19,10 +18,11 @@ use solana_vector_testing::{
     account_len, build_vector_account, expected_advanced_data, load_vector, process_transaction,
     unsigned, Key, NONCE,
 };
+use vector_ed25519::{signer, ID as ED25519};
 
 /// Vector and this verifier, as built.
 fn mollusk() -> Mollusk {
-    let mut mollusk = Mollusk::new(&ED25519, "../target/deploy/vector_ed25519");
+    let mut mollusk = Mollusk::new(&ED25519, "../target/deploy/vector_ed25519_program");
     load_vector(&mut mollusk);
     mollusk
 }

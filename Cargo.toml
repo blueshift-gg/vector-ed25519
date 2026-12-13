@@ -11,7 +11,7 @@ repository = "https://github.com/blueshift-gg/vector-ed25519"
 [workspace.dependencies]
 pinocchio = { version = "0.11.0", default-features = false }
 solana-address = "2.6.0"
-solana-vector-ed25519-sdk = { path = "sdk", default-features = false }
+vector-ed25519 = { path = "sdk", default-features = false }
 # Until Vector's crates are on crates.io.
 solana-vector-sdk = { git = "https://github.com/blueshift-gg/vector", rev = "1b800188d7c142f1cef04e3b3be0f07ece2bf26a" }
 solana-vector-testing = { git = "https://github.com/blueshift-gg/vector", rev = "1b800188d7c142f1cef04e3b3be0f07ece2bf26a" }
