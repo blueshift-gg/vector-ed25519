@@ -1,0 +1,21 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+run-name: Release ${{ github.ref_name }}
+
+jobs:
+  release:
+    uses: blueshift-gg/vector/.github/workflows/verifier-release.yml@4a6177ecf1fe335c7172674c7c448b2b55312e51
+    permissions:
+      contents: write
+      id-token: write
