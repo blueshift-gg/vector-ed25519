@@ -4,9 +4,9 @@
 //! `(R, s)`, over `"vector:" || message`.
 #![cfg_attr(not(feature = "client"), no_std)]
 
-use solana_address::declare_id;
 #[cfg(feature = "client")]
-use solana_vector_sdk::{signed, SignError, VectorSigner};
+use blueshift_vector_sdk::{signed, SignError, VectorSigner};
+use solana_address::declare_id;
 
 #[cfg(feature = "idl")]
 codama::codama_program!(name = "vector-ed25519");
@@ -18,7 +18,7 @@ pub const IDENTITY_LEN: usize = 32;
 /// Length of a signature.
 pub const SIGNATURE_LEN: usize = 64;
 
-/// The signer of a public key, for everything in `solana-vector-sdk`. `sign`
+/// The signer of a public key, for everything in `blueshift-vector-sdk`. `sign`
 /// signs the bytes it is given, as any Ed25519 key or wallet does.
 #[cfg(feature = "client")]
 pub fn signer<'a>(
@@ -30,7 +30,7 @@ pub fn signer<'a>(
     })
 }
 
-/// The instruction, as the IDL has it: `solana_vector_sdk::execute` builds it.
+/// The instruction, as the IDL has it: `blueshift_vector_sdk::execute` builds it.
 #[allow(dead_code)]
 #[cfg_attr(feature = "idl", derive(codama::CodamaInstructions))]
 #[repr(u8)]

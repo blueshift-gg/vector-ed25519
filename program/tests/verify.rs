@@ -1,5 +1,9 @@
 //! Ed25519: what every verifier has to support, and the keys that are none.
 
+use blueshift_vector_sdk::{
+    create_close_instruction, create_withdraw_instruction, execute, find_vector_pda, signed,
+    Options, VectorSigner, ID as PROGRAM_ID,
+};
 use ed25519_dalek::{Signer, SigningKey, Verifier};
 use mollusk_svm::{
     program::keyed_account_for_system_program,
@@ -10,10 +14,6 @@ use solana_account::Account;
 use solana_address::Address;
 use solana_instruction::Instruction;
 use solana_program_error::ProgramError;
-use solana_vector_sdk::{
-    create_close_instruction, create_withdraw_instruction, execute, find_vector_pda, signed,
-    Options, VectorSigner, ID as PROGRAM_ID,
-};
 use vector_ed25519::{signer, ID as ED25519};
 use vector_testing::{
     account_len, build_vector_account, expected_advanced_data, load_vector, process_transaction,

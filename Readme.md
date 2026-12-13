@@ -16,7 +16,7 @@ A [Vector](https://github.com/blueshift-gg/vector) account controlled by an Ed25
 ## Use it
 
 ```rust
-use solana_vector_sdk::{execute, Options};
+use blueshift_vector_sdk::{execute, Options};
 
 let mut signer = vector_ed25519::signer(&public_key, |bytes| Ok(key.sign(bytes).to_bytes()));
 let executed = execute(

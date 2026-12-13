@@ -451,6 +451,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "blueshift-vector-sdk"
+version = "0.2.0-rc.1"
+source = "git+https://github.com/blueshift-gg/vector?rev=cb3e3f0d52526605ef278b284a1a9739aac8c3ce#cb3e3f0d52526605ef278b284a1a9739aac8c3ce"
+dependencies = [
+ "pinocchio",
+ "sha2 0.10.9",
+ "solana-address 2.9.0",
+ "solana-instruction 3.5.1",
+ "solana-instructions-sysvar 3.0.0",
+ "vector-verifier",
+]
+
+[[package]]
 name = "borsh"
 version = "1.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2986,19 +2999,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-vector-sdk"
-version = "0.2.0-rc.1"
-source = "git+https://github.com/blueshift-gg/vector?rev=efdde784bf393935909621ad246264c864977941#efdde784bf393935909621ad246264c864977941"
-dependencies = [
- "pinocchio",
- "sha2 0.10.9",
- "solana-address 2.9.0",
- "solana-instruction 3.5.1",
- "solana-instructions-sysvar 3.0.0",
- "vector-verifier",
-]
-
-[[package]]
 name = "spki"
 version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3224,14 +3224,15 @@ checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
 name = "vector-ed25519"
 version = "0.1.0"
 dependencies = [
+ "blueshift-vector-sdk",
  "solana-address 2.9.0",
- "solana-vector-sdk",
 ]
 
 [[package]]
 name = "vector-ed25519-program"
 version = "0.1.0"
 dependencies = [
+ "blueshift-vector-sdk",
  "brine-ed25519",
  "ed25519-dalek",
  "mollusk-svm",
@@ -3240,7 +3241,6 @@ dependencies = [
  "solana-address 2.9.0",
  "solana-instruction 3.5.1",
  "solana-program-error",
- "solana-vector-sdk",
  "vector-ed25519",
  "vector-testing",
  "vector-verifier",
@@ -3249,8 +3249,9 @@ dependencies = [
 [[package]]
 name = "vector-testing"
 version = "0.2.0-rc.1"
-source = "git+https://github.com/blueshift-gg/vector?rev=efdde784bf393935909621ad246264c864977941#efdde784bf393935909621ad246264c864977941"
+source = "git+https://github.com/blueshift-gg/vector?rev=cb3e3f0d52526605ef278b284a1a9739aac8c3ce#cb3e3f0d52526605ef278b284a1a9739aac8c3ce"
 dependencies = [
+ "blueshift-vector-sdk",
  "mollusk-svm",
  "mollusk-svm-programs-token",
  "sha2 0.10.9",
@@ -3260,14 +3261,13 @@ dependencies = [
  "solana-program-error",
  "solana-program-option",
  "solana-program-pack",
- "solana-vector-sdk",
  "spl-token-interface",
 ]
 
 [[package]]
 name = "vector-verifier"
 version = "0.2.0-rc.1"
-source = "git+https://github.com/blueshift-gg/vector?rev=efdde784bf393935909621ad246264c864977941#efdde784bf393935909621ad246264c864977941"
+source = "git+https://github.com/blueshift-gg/vector?rev=cb3e3f0d52526605ef278b284a1a9739aac8c3ce#cb3e3f0d52526605ef278b284a1a9739aac8c3ce"
 dependencies = [
  "pinocchio",
 ]

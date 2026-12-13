@@ -9,11 +9,11 @@ description = "The Ed25519 verifier for Vector accounts: its address, its length
 [features]
 default = ["client"]
 # The signer. The program builds without it.
-client = ["dep:solana-vector-sdk"]
+client = ["dep:blueshift-vector-sdk"]
 
 [dependencies]
+blueshift-vector-sdk = { workspace = true, optional = true }
 solana-address = { workspace = true, features = ["decode"] }
-solana-vector-sdk = { workspace = true, optional = true }
 
 [lints]
 workspace = true
