@@ -12,8 +12,8 @@ crate-type = ["cdylib", "lib"]
 [dependencies]
 brine-ed25519 = "1.0.0"
 pinocchio = { workspace = true }
-solana-vector-verifier = { workspace = true }
 vector-ed25519 = { workspace = true }
+vector-verifier = { workspace = true }
 
 [dev-dependencies]
 ed25519-dalek = "=2.1.1"
@@ -23,8 +23,8 @@ solana-address = { workspace = true }
 solana-instruction = "3.4.0"
 solana-program-error = "3.0"
 solana-vector-sdk = { workspace = true }
-solana-vector-testing = { workspace = true }
 vector-ed25519 = { workspace = true, features = ["client"] }
+vector-testing = { workspace = true }
 
 [lints]
 workspace = true

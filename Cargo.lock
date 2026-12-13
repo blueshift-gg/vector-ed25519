@@ -2988,40 +2988,14 @@ dependencies = [
 [[package]]
 name = "solana-vector-sdk"
 version = "0.2.0-rc.1"
-source = "git+https://github.com/blueshift-gg/vector?rev=1b800188d7c142f1cef04e3b3be0f07ece2bf26a#1b800188d7c142f1cef04e3b3be0f07ece2bf26a"
+source = "git+https://github.com/blueshift-gg/vector?rev=efdde784bf393935909621ad246264c864977941#efdde784bf393935909621ad246264c864977941"
 dependencies = [
  "pinocchio",
  "sha2 0.10.9",
  "solana-address 2.9.0",
  "solana-instruction 3.5.1",
  "solana-instructions-sysvar 3.0.0",
- "solana-vector-verifier",
-]
-
-[[package]]
-name = "solana-vector-testing"
-version = "0.2.0-rc.1"
-source = "git+https://github.com/blueshift-gg/vector?rev=1b800188d7c142f1cef04e3b3be0f07ece2bf26a#1b800188d7c142f1cef04e3b3be0f07ece2bf26a"
-dependencies = [
- "mollusk-svm",
- "mollusk-svm-programs-token",
- "sha2 0.10.9",
- "solana-account",
- "solana-address 2.9.0",
- "solana-instruction 3.5.1",
- "solana-program-error",
- "solana-program-option",
- "solana-program-pack",
- "solana-vector-sdk",
- "spl-token-interface",
-]
-
-[[package]]
-name = "solana-vector-verifier"
-version = "0.2.0-rc.1"
-source = "git+https://github.com/blueshift-gg/vector?rev=1b800188d7c142f1cef04e3b3be0f07ece2bf26a#1b800188d7c142f1cef04e3b3be0f07ece2bf26a"
-dependencies = [
- "pinocchio",
+ "vector-verifier",
 ]
 
 [[package]]
@@ -3267,9 +3241,35 @@ dependencies = [
  "solana-instruction 3.5.1",
  "solana-program-error",
  "solana-vector-sdk",
- "solana-vector-testing",
- "solana-vector-verifier",
  "vector-ed25519",
+ "vector-testing",
+ "vector-verifier",
+]
+
+[[package]]
+name = "vector-testing"
+version = "0.2.0-rc.1"
+source = "git+https://github.com/blueshift-gg/vector?rev=efdde784bf393935909621ad246264c864977941#efdde784bf393935909621ad246264c864977941"
+dependencies = [
+ "mollusk-svm",
+ "mollusk-svm-programs-token",
+ "sha2 0.10.9",
+ "solana-account",
+ "solana-address 2.9.0",
+ "solana-instruction 3.5.1",
+ "solana-program-error",
+ "solana-program-option",
+ "solana-program-pack",
+ "solana-vector-sdk",
+ "spl-token-interface",
+]
+
+[[package]]
+name = "vector-verifier"
+version = "0.2.0-rc.1"
+source = "git+https://github.com/blueshift-gg/vector?rev=efdde784bf393935909621ad246264c864977941#efdde784bf393935909621ad246264c864977941"
+dependencies = [
+ "pinocchio",
 ]
 
 [[package]]

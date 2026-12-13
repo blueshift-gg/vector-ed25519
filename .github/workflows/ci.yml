@@ -7,4 +7,4 @@ on:
 
 jobs:
   verifier:
-    uses: blueshift-gg/vector/.github/workflows/verifier.yml@1b800188d7c142f1cef04e3b3be0f07ece2bf26a
+    uses: blueshift-gg/vector/.github/workflows/verifier.yml@efdde784bf393935909621ad246264c864977941
