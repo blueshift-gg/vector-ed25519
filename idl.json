@@ -23,33 +23,24 @@
           },
           {
             "kind": "instructionAccountNode",
-            "name": "message",
+            "name": "digest",
             "isWritable": false,
             "isSigner": false,
             "docs": [
-              "The message, as an address: no account is there"
+              "The digest, as an address: no account is there"
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "next",
+            "isWritable": false,
+            "isSigner": false,
+            "docs": [
+              "The vector account again: the key stays"
             ]
           }
         ],
         "arguments": [
-          {
-            "kind": "instructionArgumentNode",
-            "name": "discriminator",
-            "defaultValueStrategy": "omitted",
-            "type": {
-              "kind": "numberTypeNode",
-              "format": "u8",
-              "endian": "le"
-            },
-            "defaultValue": {
-              "kind": "numberValueNode",
-              "number": 0
-            },
-            "display": {
-              "kind": "structFieldDisplayNode",
-              "skip": "always"
-            }
-          },
           {
             "kind": "instructionArgumentNode",
             "name": "signature",
@@ -65,13 +56,6 @@
                 "value": 64
               }
             }
-          }
-        ],
-        "discriminators": [
-          {
-            "kind": "fieldDiscriminatorNode",
-            "name": "discriminator",
-            "offset": 0
           }
         ]
       }

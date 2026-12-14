@@ -9,13 +9,13 @@ license = "MIT"
 repository = "https://github.com/blueshift-gg/vector-ed25519"
 
 [workspace.dependencies]
-pinocchio = { version = "0.11.0", default-features = false }
+pinocchio = { version = "0.12.0", default-features = false }
 solana-address = "2.6.0"
 vector-ed25519 = { path = "sdk", default-features = false }
 # Until Vector's crates are on crates.io.
-vector-signer = { git = "https://github.com/blueshift-gg/vector", rev = "8502d2fda0e2c7cd68dac7ab8b73340265418bb8" }
-vector-testing = { git = "https://github.com/blueshift-gg/vector", rev = "8502d2fda0e2c7cd68dac7ab8b73340265418bb8" }
-vector-interface = { git = "https://github.com/blueshift-gg/vector", rev = "8502d2fda0e2c7cd68dac7ab8b73340265418bb8" }
+vector-signer = { git = "https://github.com/blueshift-gg/vector", rev = "736922eb3468159c2a9b0e734d4cd4ea3ca26966" }
+vector-testing = { git = "https://github.com/blueshift-gg/vector", rev = "736922eb3468159c2a9b0e734d4cd4ea3ca26966" }
+vector-interface = { git = "https://github.com/blueshift-gg/vector", rev = "736922eb3468159c2a9b0e734d4cd4ea3ca26966" }
 
 # What `solana-verify` builds with.
 [workspace.metadata.cli]
