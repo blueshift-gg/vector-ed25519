@@ -11,7 +11,7 @@ A [Vector](https://github.com/blueshift-gg/vector) account controlled by an Ed25
 | Identity | the 32-byte public key |
 | Signature | 64 bytes, `(R, s)` |
 | The key signs | `"vector:" \|\| message` |
-| Compute units | 4.8K, with the `Advance` |
+| Compute units | 5.1K, with the `Advance` |
 
 ## Use it
 
@@ -48,7 +48,7 @@ The SDK hands your function exactly the bytes the key signs, and never sees the 
 
 The account stores the key as given, and `Verify` refuses a bad one every time: the eight points of small order and second encodings of a point ([`brine-ed25519`](https://github.com/zfedoran/brine-ed25519) checks), and bytes that are not a point (the runtime does). Such an account belongs to no one.
 
-It refuses a next key: an Ed25519 account keeps its key.
+It has no account of its own, so it refuses a `Verify` with any account after the digest.
 
 ## This repository
 

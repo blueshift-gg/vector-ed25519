@@ -29,15 +29,6 @@
             "docs": [
               "The digest, as an address: no account is there"
             ]
-          },
-          {
-            "kind": "instructionAccountNode",
-            "name": "next",
-            "isWritable": false,
-            "isSigner": false,
-            "docs": [
-              "The vector account again: the key stays"
-            ]
           }
         ],
         "arguments": [

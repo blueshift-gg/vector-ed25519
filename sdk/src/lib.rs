@@ -42,8 +42,7 @@ pub fn signer<'a>(
     codama(account(
         name = "digest",
         docs = "The digest, as an address: no account is there"
-    )),
-    codama(account(name = "next", docs = "The vector account again: the key stays"))
+    ))
 )]
 struct Verify {
     signature: [u8; 64],
