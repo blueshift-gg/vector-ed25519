@@ -29,10 +29,6 @@ pub fn process_instruction(
 
 /// Check that the key `identity` signed `entry`'s digest.
 pub fn verify(identity: &[u8], entry: Entry) -> ProgramResult {
-    // This verifier has no account of its own.
-    if !entry.accounts.is_empty() {
-        return Err(ProgramError::InvalidArgument);
-    }
     let key: &[u8; IDENTITY_LEN] = identity
         .try_into()
         .map_err(|_| ProgramError::InvalidAccountData)?;
