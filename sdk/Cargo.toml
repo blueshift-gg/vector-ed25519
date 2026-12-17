@@ -4,11 +4,11 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "The Ed25519 verifier for Vector accounts: its address, its lengths and its signer"
+description = "The Ed25519 verifier for Vector accounts: its address, its lengths and its key"
 
 [features]
 default = ["client"]
-# The signer. The program builds without it.
+# The key, for clients. The program builds without it.
 client = ["dep:vector-signer"]
 
 [dependencies]

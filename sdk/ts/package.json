@@ -1,0 +1,40 @@
+{
+  "name": "@blueshift-gg/vector-ed25519",
+  "version": "0.1.0",
+  "description": "Ed25519 keys for Vector accounts",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blueshift-gg/vector-ed25519.git",
+    "directory": "sdk/ts"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "test": "vitest run",
+    "prepublishOnly": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@blueshift-gg/vector": "^0.2.0-rc.1",
+    "@solana/web3.js": "^3.2.1"
+  },
+  "devDependencies": {
+    "@blueshift-gg/vector": "^0.2.0-rc.1",
+    "@solana/web3.js": "^3.2.1",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^4.1.11"
+  }
+}

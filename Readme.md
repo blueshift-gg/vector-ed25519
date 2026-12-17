@@ -16,11 +16,12 @@ A [Vector](https://github.com/blueshift-gg/vector) account controlled by an Ed25
 ## Use it
 
 ```rust
-use vector_signer::{execute, Options};
+use vector_ed25519::Ed25519;
+use vector_signer::{execute, Account, Options};
 
-let mut signer = vector_ed25519::signer(&public_key, |bytes| Ok(key.sign(bytes).to_bytes()));
+let account = Account::new(Ed25519::new(public_key));
 let executed = execute(
-    &mut [signer.at(nonce)],
+    &mut [account.at(nonce, ()).sign_with(|message| Ok(key.sign(message).to_bytes().to_vec()))],
     &fee_payer,
     &instructions,
     &Options { valid_until: Some(slot + 150), ..Options::default() },
@@ -28,12 +29,12 @@ let executed = execute(
 ```
 
 ```ts
-import { execute } from "@blueshift-gg/vector";
-import { ed25519Signer } from "@blueshift-gg/vector/ed25519";
+import { execute, vector } from "@blueshift-gg/vector";
+import { ed25519 } from "@blueshift-gg/vector-ed25519";
 
-const signer = ed25519Signer(publicKey, (bytes) => wallet.signMessage(bytes));
+const account = vector(ed25519(publicKey));
 const { instructions } = await execute({
-  signers: [{ signer, nonce }],
+  signers: [{ ...account.at(nonce), sign: (message) => wallet.signMessage(message) }],
   feePayer,
   instructions: actions,
   validUntil: slot + 150,
@@ -42,7 +43,7 @@ const { instructions } = await execute({
 
 The SDK hands your function exactly the bytes the key signs, and never sees the key.
 
-`initialize` creates the account, and everything else that is the same for every verifier is in the [Vector Readme](https://github.com/blueshift-gg/vector#use-it).
+`account.initialize` creates the account, and everything else that is the same for every verifier is in the [Vector Readme](https://github.com/blueshift-gg/vector#use-it).
 
 ## What it refuses
 
@@ -54,7 +55,8 @@ It has no account of its own, so it refuses a `Verify` with any account after th
 
 ```text
 program/    the verifier: one `verify` function on vector-interface
-sdk/        vector-ed25519: its address, lengths and signer. The program takes its ID from here
+sdk/        vector-ed25519: its address, lengths and key. The program takes its ID from here
+sdk/ts/     @blueshift-gg/vector-ed25519: the same key in TypeScript, checked against the Rust one by fixtures/sdk.json
 idl.json    the IDL, read from the SDK by Codama
 ```
 

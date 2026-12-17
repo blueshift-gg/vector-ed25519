@@ -10,14 +10,14 @@ use solana_account::Account;
 use solana_address::Address;
 use solana_instruction::Instruction;
 use solana_program_error::ProgramError;
-use vector_ed25519::{signer, ID as ED25519, SIGNATURE_LEN};
+use vector_ed25519::{Ed25519, ID as ED25519, SIGNATURE_LEN};
 use vector_signer::{
     create_close_instruction, create_withdraw_instruction, execute, find_vector_pda, signed,
-    Options, VectorSigner, ID as PROGRAM_ID,
+    Account as Vector, Options, SignError, Signing, ID as PROGRAM_ID,
 };
 use vector_testing::{
     account_len, build_vector_account, expected_advanced_data, load_vector, process_transaction,
-    unsigned, Key, NONCE,
+    unsigned, Scheme, NONCE,
 };
 
 /// Vector and this verifier, as built.
@@ -32,23 +32,25 @@ fn ed25519_pubkey(signing_key: &SigningKey) -> [u8; 32] {
     signing_key.verifying_key().to_bytes()
 }
 
-/// The SDK's signer of a key.
-fn signer_of(key: &SigningKey) -> VectorSigner<'_> {
-    signer(&ed25519_pubkey(key), |bytes| Ok(key.sign(bytes).to_bytes()))
+/// The SDK's account of a key.
+fn account_of(key: &SigningKey) -> Vector<Ed25519> {
+    Vector::new(Ed25519::new(ed25519_pubkey(key)))
+}
+
+/// The account of `key` at `nonce`, which `key` signs.
+fn approval(key: &SigningKey, nonce: [u8; 32]) -> Signing<'_> {
+    account_of(key)
+        .at(nonce, ())
+        .sign_with(|message| Ok(key.sign(message).to_bytes().to_vec()))
 }
 
 /// `instructions`, run as the account of `key` at `nonce`.
 fn run_as(key: &SigningKey, nonce: [u8; 32], instructions: &[Instruction]) -> Vec<Instruction> {
     let payer = Address::new_unique();
     let options = Options::default();
-    execute(
-        &mut [signer_of(key).at(nonce)],
-        &payer,
-        instructions,
-        &options,
-    )
-    .unwrap()
-    .instructions
+    execute(&mut [approval(key, nonce)], &payer, instructions, &options)
+        .unwrap()
+        .instructions
 }
 
 const SIGNER_PRIVKEY: [u8; 32] = [
@@ -61,28 +63,36 @@ fn signing_key() -> SigningKey {
 }
 
 /// The scenarios every scheme shares, with [`signing_key`].
-fn with_key(run: impl FnOnce(Key)) {
+fn scheme() -> Scheme<'static, Ed25519, impl FnMut(&[u8]) -> Result<Vec<u8>, SignError>> {
     let key = signing_key();
-    run(Key {
+    Scheme {
         name: "ed25519",
-        signer: signer_of(&key),
+        key: Ed25519::new(ed25519_pubkey(&key)),
+        update: (),
+        sign: move |message: &[u8]| Ok(key.sign(message).to_bytes().to_vec()),
         mollusk,
-    });
+    }
 }
 
 #[test]
 fn initialize() {
-    with_key(|key| key.initialize());
+    scheme().initialize();
 }
 
 #[test]
 fn advance_empty() {
-    with_key(|key| key.advance_empty());
+    scheme().advance_empty();
+}
+
+/// A client generated from `idl.json` builds the `Verify` the SDK builds.
+#[test]
+fn the_idl_is_the_verify_the_sdk_builds() {
+    scheme().verify_is_the_idls(include_str!("../../idl.json"));
 }
 
 #[test]
 fn advance_round_trips_spl_mint_authority() {
-    with_key(|key| key.round_trip_spl());
+    scheme().round_trip_spl();
 }
 
 #[test]
@@ -149,17 +159,17 @@ fn revocation_orphans_presigned_advance() {
 
 #[test]
 fn close_via_advance() {
-    with_key(|key| key.close_via_advance());
+    scheme().close_via_advance();
 }
 
 #[test]
 fn withdraw_via_advance() {
-    with_key(|key| key.withdraw_via_advance());
+    scheme().withdraw_via_advance();
 }
 
 #[test]
 fn refusals() {
-    with_key(|key| key.refusals());
+    scheme().refusals();
 }
 
 /// A fee payer that is also an account of a signed instruction is a writable
@@ -183,11 +193,15 @@ fn withdraw_to_the_fee_payer() {
 
     let withdraw = [create_withdraw_instruction(&vector, &payer, 3_000_000)];
     for (fee_payer, succeeds) in [(payer, true), (Address::new_unique(), false)] {
-        let mut signer = signer_of(&key);
         let options = Options::default();
-        let transaction = execute(&mut [signer.at(NONCE)], &fee_payer, &withdraw, &options)
-            .unwrap()
-            .instructions;
+        let transaction = execute(
+            &mut [approval(&key, NONCE)],
+            &fee_payer,
+            &withdraw,
+            &options,
+        )
+        .unwrap()
+        .instructions;
         // The message the `Verify` names: an address with no account.
         let message = (transaction[0].accounts[1].pubkey, Account::default());
         let accounts = [&accounts[..], &[message]].concat();
@@ -208,7 +222,7 @@ fn initialize_a_funded_address() {
     let payer = Address::new_unique();
     let (vector, _bump) = find_vector_pda(&ED25519, &pubkey);
     let rent = mollusk.sysvars.rent.minimum_balance(account_len(&pubkey));
-    let init_ix = signer_of(&signing_key()).initialize(&payer).remove(0);
+    let init_ix = account_of(&signing_key()).initialize(&payer).remove(0);
 
     for at_address in [1, rent + 1] {
         let result = mollusk.process_and_validate_instruction(
@@ -365,7 +379,7 @@ fn a_reopened_account_takes_no_advance_signed_before_it_closed() {
 
     let closed = process_transaction(&mollusk, &closing, &accounts, &[Check::success()]);
     let reopened = mollusk.process_and_validate_instruction(
-        &signer_of(&key).initialize(&payer)[0],
+        &account_of(&key).initialize(&payer)[0],
         &closed.resulting_accounts,
         &[Check::success()],
     );
@@ -474,4 +488,21 @@ fn verify_refuses_small_order_non_canonical_and_off_curve_keys() {
     // The check is what refuses them: without it, these land.
     assert!(forged > 0, "no forgery to refuse");
     println!("ed25519: {forged} forged signatures for weak keys refused");
+}
+
+/// `fixtures/sdk.json`: what the TypeScript package builds for the same key,
+/// byte for byte. `VECTOR_WRITE_FIXTURES=1` writes it anew.
+#[test]
+fn the_typescript_sdk_builds_what_this_one_does() {
+    vector_testing::sdk_fixture(
+        concat!(env!("CARGO_MANIFEST_DIR"), "/../fixtures/sdk.json"),
+        |public| Ed25519::new(public.try_into().unwrap()),
+        (),
+        "null",
+        || {
+            let key = signing_key();
+            let sign = move |message: &[u8]| Ok(key.sign(message).to_bytes().to_vec());
+            (ed25519_pubkey(&signing_key()).to_vec(), Box::new(sign))
+        },
+    );
 }
