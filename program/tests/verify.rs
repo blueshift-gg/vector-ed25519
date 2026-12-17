@@ -108,7 +108,7 @@ fn revocation_orphans_presigned_advance() {
     // Kill-switch: an inert advance signed at the same nonce, broadcast as
     // a transaction of its `Verify` and the advance, and nothing else.
     let revocation = run_as(&key, NONCE, &[]);
-    let next_nonce = unsigned(&ED25519, &pubkey, SIGNATURE_LEN, None, NONCE, &[]).digest;
+    let next_nonce = unsigned(&ED25519, &pubkey, SIGNATURE_LEN, &[], NONCE, &[]).digest;
     let expected_vector_data = expected_advanced_data(next_nonce, &ED25519, &pubkey, &pubkey);
 
     let result = process_transaction(
@@ -251,7 +251,7 @@ fn refused(stored: &[u8; 32], signature: &[u8; 64], error: ProgramError) {
     let mollusk = mollusk();
     let (vector, _) = find_vector_pda(&ED25519, stored);
     let account = build_vector_account(NONCE, &ED25519, stored, 10_000_000, stored);
-    let prepared = unsigned(&ED25519, stored, SIGNATURE_LEN, None, NONCE, &[]);
+    let prepared = unsigned(&ED25519, stored, SIGNATURE_LEN, &[], NONCE, &[]);
     let ixs = prepared.finish(&[signature]).unwrap();
     process_transaction(&mollusk, &ixs, &[(vector, account)], &[Check::err(error)]);
 }
@@ -296,7 +296,7 @@ fn a_small_order_key_never_verifies() {
     ] {
         refused(&key, &forgery, ProgramError::MissingRequiredSignature);
         // Nor does a real key's signature pass for it.
-        let prepared = unsigned(&ED25519, &key, SIGNATURE_LEN, None, NONCE, &[]);
+        let prepared = unsigned(&ED25519, &key, SIGNATURE_LEN, &[], NONCE, &[]);
         let message = prepared.digest;
         let signature = signing_key().sign(&signed(&message)).to_bytes();
         refused(&key, &signature, ProgramError::MissingRequiredSignature);
@@ -314,7 +314,7 @@ fn a_key_that_is_not_a_point_never_verifies() {
         })
         .find(|key| !solana_address::bytes_are_curve_point(key))
         .unwrap();
-    let prepared = unsigned(&ED25519, &key, SIGNATURE_LEN, None, NONCE, &[]);
+    let prepared = unsigned(&ED25519, &key, SIGNATURE_LEN, &[], NONCE, &[]);
     let message = prepared.digest;
     let signature = signing_key().sign(&signed(&message)).to_bytes();
     refused(&key, &signature, ProgramError::MissingRequiredSignature);
@@ -325,7 +325,7 @@ fn a_key_that_is_not_a_point_never_verifies() {
 #[test]
 fn a_signature_of_another_key_is_refused() {
     let pubkey = ed25519_pubkey(&signing_key());
-    let message = unsigned(&ED25519, &pubkey, SIGNATURE_LEN, None, NONCE, &[]).digest;
+    let message = unsigned(&ED25519, &pubkey, SIGNATURE_LEN, &[], NONCE, &[]).digest;
     let other = SigningKey::from_bytes(&[7; 32]);
     let signature = other.sign(&signed(&message)).to_bytes();
     refused(&pubkey, &signature, ProgramError::MissingRequiredSignature);
@@ -446,7 +446,7 @@ fn verify_refuses_small_order_non_canonical_and_off_curve_keys() {
             vector,
             build_vector_account(NONCE, &ED25519, &key, 10_000_000_000, &key),
         )];
-        let prepared = unsigned(&ED25519, &key, SIGNATURE_LEN, None, NONCE, &[]);
+        let prepared = unsigned(&ED25519, &key, SIGNATURE_LEN, &[], NONCE, &[]);
         let message = prepared.digest;
         // No one holds a secret for these keys, and no one needs one: with
         // `s = 0` and `R` a small-order point, the equation a verifier

@@ -24,7 +24,7 @@ pub fn process_instruction(
     accounts: &mut [AccountView],
     instruction_data: &[u8],
 ) -> ProgramResult {
-    vector_interface::verify(program_id, accounts, instruction_data, verify)
+    vector_interface::verify(program_id, 0, accounts, instruction_data, verify)
 }
 
 /// Check that the key `identity` signed `entry`'s digest.
