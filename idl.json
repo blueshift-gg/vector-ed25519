@@ -34,15 +34,6 @@
         "arguments": [
           {
             "kind": "instructionArgumentNode",
-            "name": "updateLen",
-            "type": {
-              "kind": "numberTypeNode",
-              "format": "u16",
-              "endian": "le"
-            }
-          },
-          {
-            "kind": "instructionArgumentNode",
             "name": "signature",
             "type": {
               "kind": "arrayTypeNode",

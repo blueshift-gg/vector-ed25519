@@ -25,13 +25,13 @@ test("the key, its account and a signed transaction are the Rust SDK's", () => {
     verifier: key.verifier.toBase58(),
     signatureLength: key.signatureLength,
     identityLength: key.identityLength,
-    mutableLength: key.mutableLength,
+    stateLength: key.stateLength,
     identity: hex(key.identity),
   }).toEqual({
     verifier: fixture.verifier,
     signatureLength: fixture.signatureLength,
     identityLength: fixture.identityLength,
-    mutableLength: fixture.mutableLength,
+    stateLength: fixture.stateLength,
     identity: fixture.identity,
   });
   const account = vector(key);
