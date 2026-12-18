@@ -3327,7 +3327,8 @@ dependencies = [
 [[package]]
 name = "vector-interface"
 version = "0.2.0-rc.1"
-source = "git+https://github.com/blueshift-gg/vector?rev=72b1f6e21c4629d34d9511669b40011e9e2831f5#72b1f6e21c4629d34d9511669b40011e9e2831f5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d8594b3e24a317dff44ed512962dacbd928d95f13005be5fba8722cfd850732a"
 dependencies = [
  "pinocchio",
  "solana-address 2.9.1",
@@ -3336,7 +3337,8 @@ dependencies = [
 [[package]]
 name = "vector-signer"
 version = "0.2.0-rc.1"
-source = "git+https://github.com/blueshift-gg/vector?rev=72b1f6e21c4629d34d9511669b40011e9e2831f5#72b1f6e21c4629d34d9511669b40011e9e2831f5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3b82ba9c55ff7cce9882a2332920828e7a59e40f58a95b0e355a360c6a856b6a"
 dependencies = [
  "pinocchio",
  "sha2 0.10.9",
@@ -3351,7 +3353,8 @@ dependencies = [
 [[package]]
 name = "vector-testing"
 version = "0.2.0-rc.1"
-source = "git+https://github.com/blueshift-gg/vector?rev=72b1f6e21c4629d34d9511669b40011e9e2831f5#72b1f6e21c4629d34d9511669b40011e9e2831f5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9cb0d17651eb3e96f208c85a01e8621edbe5210233f18d0f56b869714bfa265a"
 dependencies = [
  "mollusk-svm",
  "mollusk-svm-programs-token",
