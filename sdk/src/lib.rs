@@ -58,7 +58,8 @@ impl vector_signer::Key for Ed25519 {
 /// `Verify`, the program's one instruction, as the IDL has it:
 /// `vector_signer::execute` builds it. Check that the account's key signed
 /// `digest`. Vector's `Advance`, later in the transaction, checks that the
-/// digest is that transaction. The data is the update's length, 0, then the signature.
+/// digest is that transaction. The data is the signature alone: the key never
+/// changes, so the account's `state_len` is 0 and it has no state.
 #[allow(dead_code)]
 #[cfg_attr(
     feature = "idl",
@@ -70,9 +71,6 @@ impl vector_signer::Key for Ed25519 {
     ))
 )]
 struct Verify {
-    /// Length of the update: 0, as the key never changes.
-    #[cfg_attr(feature = "idl", codama(type = number(u16)))]
-    update_len: [u8; 2],
     signature: [u8; 64],
 }
-const _: () = assert!(size_of::<Verify>() == 2 + SIGNATURE_LEN);
+const _: () = assert!(size_of::<Verify>() == SIGNATURE_LEN);
